@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package chat;
+
+option go_package = "proto/chat.pb";
+option java_package = "com.example.chat";
+option java_multiple_files = true;
+
+service ChatService {
+  // Bidirectional streaming for real-time chat
+  rpc Chat(stream ChatMessage) returns (stream ChatMessage);
+  
+  // Join the chat room
+  rpc JoinChat(JoinRequest) returns (JoinResponse);
+}
+
+message ChatMessage {
+  string username = 1;
+  string message = 2;
+  int64 timestamp = 3;
+}
+
+message JoinRequest {
+  string username = 1;
+}
+
+message JoinResponse {
+  bool success = 1;
+  string message = 2;
+}
